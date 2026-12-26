@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b70">
+<title>સરકારી વડીલ 2.0</title>
+<style>
+:root{--navy:#123b70;--blue:#1769aa;--orange:#f2a12b;--bg:#f3f6fb;--ink:#17263a;--muted:#64748b;--line:#dce5ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Gujarati",sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,#102d55,#1769aa);color:#fff;padding:15px 4%;position:sticky;top:0;z-index:4;box-shadow:0 3px 14px #102f5930}
+.wrap{max-width:1120px;margin:auto}.head{display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800}.logo{background:white;color:var(--navy);width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{background:transparent;color:white;border:1px solid #ffffff55;border-radius:8px;padding:8px 11px;cursor:pointer}
+.hero{background:linear-gradient(120deg,#e8f2ff,#fff5e5);padding:38px 4%}.hero-in{display:grid;grid-template-columns:1.4fr .8fr;gap:24px;align-items:center}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.2;color:var(--navy);margin:0 0 10px}.hero p{color:#43546b;font-size:17px}.hero-box,.panel,.test-card{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 5px 18px #123b700a}
+main{max-width:1120px;margin:auto;padding:25px 4% 55px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px}.stat b{font-size:24px;color:var(--navy);display:block}
+h2{color:var(--navy);margin:0 0 14px;font-size:23px}.muted{color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.test-card h3{margin:6px 0;color:var(--navy)}.tag{display:inline-block;background:#eaf2ff;color:#164b83;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.btn{background:var(--orange);color:#281900;border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer}.btn.blue{background:var(--blue);color:white}.btn.light{background:#eaf2ff;color:var(--navy)}.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;margin:5px 0 12px;background:white}label{font-weight:700;font-size:14px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.notice{background:#fff7e7;border-left:4px solid var(--orange);padding:12px 14px;border-radius:8px;margin:15px 0;font-size:14px}
+.hidden{display:none!important}.section{margin:24px 0}.qbox{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px;margin:12px 0}.opt{display:block;text-align:left;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#f8fafc;margin:7px 0;cursor:pointer}.opt.selected{border-color:var(--blue);background:#eaf2ff}.opt:disabled{cursor:default}
+footer{background:#102d55;color:#dce9f8;text-align:center;padding:24px 4%;font-size:13px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17263a;color:white;padding:10px 16px;border-radius:10px;display:none;z-index:10;max-width:90%;text-align:center}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.head{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.brand{font-size:19px}}
+</style></head>
+<body>
+<header><div class="wrap head"><div class="brand"><span class="logo">📚</span> સરકારી વડીલ <small style="font-size:11px;background:#ffffff22;padding:3px 7px;border-radius:7px">2.0</small></div>
+<nav><button onclick="show('home')">હોમ</button><button onclick="show('tests')">ટેસ્ટ</button><button onclick="show('admin')">Admin Panel</button></nav></div></header>
+<section class="hero" id="hero"><div class="wrap hero-in"><div><h1>સરકારી નોકરીનું સપનું,<br>હવે થશે પૂરું!</h1><p>ગુજરાતની સ્પર્ધાત્મક પરીક્ષાઓ માટે ઓનલાઇન ટેસ્ટ, અભ્યાસ અને પરિણામ.</p><button class="btn" onclick="show('tests')">ટેસ્ટ જુઓ ↓</button></div><div class="hero-box"><h2>🎯 દરેક ટેસ્ટ ₹51</h2><p>પસંદગીની ટેસ્ટ માટે પેમેન્ટ કર્યા પછી ટેસ્ટ શરૂ કરો.</p><span class="tag">MCQ • સમય મર્યાદા • પરિણામ</span></div></div></section>
+<main class="wrap">
+<section id="home">
+<div class="stats"><div class="stat"><b id="testCount">0</b><span class="muted">ઉપલબ્ધ ટેસ્ટ</span></div><div class="stat"><b>₹51</b><span class="muted">દરેક ટેસ્ટની ફી</span></div><div class="stat"><b>ગુજરાતી</b><span class="muted">મુખ્ય ભાષા</span></div></div>
+<div class="panel"><h2>આ પ્લેટફોર્મમાં શું મળશે?</h2><div class="grid">
+<div><div style="font-size:27px">📝</div><b>ઓનલાઇન MCQ ટેસ્ટ</b><p class="muted">સમય મર્યાદાવાળી પ્રેક્ટિસ.</p></div>
+<div><div style="font-size:27px">🤖</div><b>Gemini પ્રશ્ન અપલોડ</b><p class="muted">JSON ફાઇલથી પ્રશ્નો ઉમેરો.</p></div>
+<div><div style="font-size:27px">👥</div><b>Multi-Admin</b><p class="muted">એકથી વધુ સંચાલકો માટે વ્યવસ્થા.</p></div></div></div>
+<div class="notice">ભરતીની તારીખો, લાયકાત અને ફી માટે હંમેશાં સંબંધિત વિભાગની સત્તાવાર જાહેરાત તપાસો. સરકારી વડીલ સ્વતંત્ર શૈક્ષણિક પ્લેટફોર્મ છે.</div>
+</section>
+<section id="tests" class="section hidden"><h2>📚 ઉપલબ્ધ ટેસ્ટ</h2><p class="muted">દરેક ટેસ્ટની ફી ₹51 છે. નીચે નમૂનાની ટેસ્ટ છે; વાસ્તવિક ઓનલાઇન પેમેન્ટ જોડાયા પછી જ ચૂકવણી માન્ય થશે.</p><div id="testList" class="grid"></div></section>
+<section id="exam" class="section hidden"><div class="panel"><div class="row"><div><h2 id="examTitle">ટેસ્ટ</h2><span class="muted" id="examMeta"></span></div><div style="text-align:right"><b id="timer">--:--</b></div></div><div id="questionArea"></div><div class="row"><button class="btn light" onclick="prevQ()">પાછળ</button><button class="btn blue" onclick="nextQ()">આગળ</button><button class="btn" onclick="finishExam()">ટેસ્ટ પૂર્ણ કરો</button></div></div></section>
+<section id="result" class="section hidden"><div class="panel"><h2>🏆 તમારું પરિણામ</h2><h1 id="scoreText" style="color:var(--navy)"></h1><p id="resultDetail"></p><button class="btn blue" onclick="show('tests')">બીજી ટેસ્ટ જુઓ</button></div></section>
+<section id="admin" class="section hidden"><h2>🛠️ Admin Panel</h2><div class="notice"><b>પ્રોટોટાઇપ નોંધ:</b> આ પેનલ હાલ આ બ્રાઉઝરમાં જ કામ કરે છે. વાસ્તવિક બહુ-Admin લોગિન, સુરક્ષિત પરવાનગીઓ અને દરેક ઉપકરણમાં ડેટા શેર કરવા માટે સર્વર/ડેટાબેઝ જરૂરી છે. અહીં પાસવર્ડ કે પેમેન્ટ સિક્રેટ મૂકશો નહીં.</div>
+<div class="grid" style="grid-template-columns:1.1fr .9fr">
+<div class="panel"><h3>Gemini JSON દ્વારા ટેસ્ટ અપલોડ</h3><p class="muted">Geminiમાંથી નીચે આપેલા નમૂના મુજબ JSON બનાવડાવો અને અહીં પસંદ કરો.</p>
+<label>ટેસ્ટનું નામ</label><input id="newTitle" placeholder="ઉદાહરણ: ગુજરાત સામાન્ય જ્ઞાન ટેસ્ટ 1">
+<label>વિષય / કેટેગરી</label><input id="newCategory" placeholder="ઉદાહરણ: સામાન્ય જ્ઞાન">
+<label>સમય (મિનિટ)</label><input id="newMinutes" type="number" min="1" value="30">
+<label>JSON ફાઇલ પસંદ કરો</label><input id="jsonFile" type="file" accept=".json,application/json">
+<div class="row"><button class="btn blue" onclick="importJSON()">ટેસ્ટ અપલોડ કરો</button><button class="btn light" onclick="downloadTemplate()">JSON નમૂનો મેળવો</button></div></div>
+<div class="panel"><h3>Admin સભ્યો</h3><p class="muted">અહીં સભ્યોની યાદી માત્ર ડેમો છે; આ વાસ્તવિક સુરક્ષિત આમંત્રણ વ્યવસ્થા નથી.</p><label>Adminનું નામ</label><input id="adminName" placeholder="નામ"><label>ઇમેઇલ</label><input id="adminEmail" type="email" placeholder="name@example.com"><button class="btn blue" onclick="addAdmin()">ડેમો સભ્ય ઉમેરો</button><ul id="adminList"><li>મુખ્ય Admin (ડેમો)</li></ul></div>
+</div><div class="panel" style="margin-top:15px"><h3>Gemini માટે તૈયાર સૂચના</h3><p class="muted">આ લખાણ Geminiમાં આપો અને મળેલી JSON ફાઇલ ઉપર અપલોડ કરો.</p><textarea id="promptText" rows="7" readonly>ગુજરાતની સરકારી સ્પર્ધાત્મક પરીક્ષા માટે ગુજરાતી ભાષામાં 20 MCQ બનાવો. માત્ર માન્ય JSON આપો, Markdown નહીં. આ બંધારણ વાપરો: {"title":"ગુજરાત GK ટેસ્ટ","category":"સામાન્ય જ્ઞાન","minutes":20,"questions":[{"question":"પ્રશ્ન અહીં","options":["વિકલ્પ A","વિકલ્પ B","વિકલ્પ C","વિકલ્પ D"],"answer":1,"explanation":"ટૂંકી સમજૂતી"}]}. answer 0થી શરૂ થતો સાચા વિકલ્પનો index હોવો જોઈએ. દરેક પ્રશ્નમાં ચોક્કસ 4 વિકલ્પ રાખો અને સાચા જવાબની ચકાસણી કરો.</textarea><button class="btn light" onclick="copyPrompt()">સૂચના Copy કરો</button></div>
+</section>
+</main><footer><b>સરકારી વડીલ 2.0</b><br>વિદ્યાર્થીઓની તૈયારી માટેનું સ્વતંત્ર શૈક્ષણિક પ્લેટફોર્મ.</footer><div id="toast"></div>
+<script>
+const demo={id:'demo-gk',title:'ગુજરાત સામાન્ય જ્ઞાન – નમૂના ટેસ્ટ',category:'સામાન્ય જ્ઞાન',minutes:5,questions:[
+{question:'ગુજરાતની રાજધાની કઈ છે?',options:['અમદાવાદ','ગાંધીનગર','વડોદરા','રાજકોટ'],answer:1,explanation:'ગુજરાતની રાજધાની ગાંધીનગર છે.'},
+{question:'રાણીની વાવ કયા શહેરમાં આવેલી છે?',options:['પાટણ','જૂનાગઢ','ભુજ','સુરત'],answer:0,explanation:'રાણીની વાવ પાટણમાં આવેલી છે.'},
+{question:'ગુજરાતનું રાજ્ય પ્રાણી કયું છે?',options:['વાઘ','એશિયાઈ સિંહ','હાથી','દીપડો'],answer:1,explanation:'એશિયાઈ સિંહ ગુજરાતનું રાજ્ય પ્રાણી છે.'}
+]};
+let tests=[demo],current=null,qIndex=0,answers={},seconds=0,tick=null;
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3200)}
+function show(id){['home','tests','admin','exam','result'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.getElementById('hero').classList.toggle('hidden',id==='exam'||id==='result');if(id==='tests')renderTests();window.scrollTo(0,0)}
+function renderTests(){document.getElementById('testCount').textContent=tests.length;document.getElementById('testList').innerHTML=tests.map(t=>`<article class="test-card"><span class="tag">${esc(t.category||'સામાન્ય')}</span><h3>${esc(t.title)}</h3><p class="muted">${t.questions.length} પ્રશ્નો • ${t.minutes} મિનિટ</p><h2 style="margin:12px 0">₹51</h2><button class="btn" onclick="paymentInfo('${t.id}')">₹51 ચૂકવી ટેસ્ટ શરૂ કરો</button></article>`).join('')}
+function paymentInfo(id){let t=tests.find(x=>x.id===id);alert('ઓનલાઇન પેમેન્ટ ગેટવે હજી જોડાયેલું નથી. આ ટેસ્ટ માત્ર ડેમો માટે છે. વાસ્તવિક ચુકવણી શરૂ કરવા માટે કાયદેસર વ્યવસાય/પેમેન્ટ એકાઉન્ટ, ગેટવે મંજૂરી અને સર્વર પર payment verification જરૂરી છે.');}
+function startExam(t){current=t;qIndex=0;answers={};seconds=t.minutes*60;document.getElementById('examTitle').textContent=t.title;document.getElementById('examMeta').textContent=t.questions.length+' પ્રશ્નો';renderQuestion();show('exam');clearInterval(tick);tick=setInterval(()=>{seconds--;document.getElementById('timer').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');if(seconds<=0)finishExam()},1000)}
+function renderQuestion(){let q=current.questions[qIndex];document.getElementById('timer').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');document.getElementById('questionArea').innerHTML=`<div class="qbox"><b>પ્રશ્ન ${qIndex+1} / ${current.questions.length}</b><p>${esc(q.question)}</p>${q.options.map((o,i)=>`<button class="opt ${answers[qIndex]===i?'selected':''}" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join('')}</div>`}
+function choose(i){answers[qIndex]=i;renderQuestion()}function prevQ(){if(qIndex>0){qIndex--;renderQuestion()}}function nextQ(){if(qIndex<current.questions.length-1){qIndex++;renderQuestion()}}
+function finishExam(){if(!current)return;clearInterval(tick);let score=0;current.questions.forEach((q,i)=>{if(answers[i]===q.answer)score++});document.getElementById('scoreText').textContent=score+' / '+current.questions.length;document.getElementById('resultDetail').textContent='સાચા જવાબ: '+score+' • ખોટા અથવા છોડેલા: '+(current.questions.length-score);show('result');current=null}
+function importJSON(){let f=document.getElementById('jsonFile').files[0];if(!f){toast('પહેલાં JSON ફાઇલ પસંદ કરો.');return}let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.title||!Array.isArray(d.questions)||!d.questions.length)throw Error('title અને questions જરૂરી છે');d.questions.forEach((q,i)=>{if(!q.question||!Array.isArray(q.options)||q.options.length!==4||!Number.isInteger(q.answer)||q.answer<0||q.answer>3)throw Error('પ્રશ્ન '+(i+1)+'નું બંધારણ ખોટું છે')});d.id='test-'+Date.now();d.title=document.getElementById('newTitle').value.trim()||d.title;d.category=document.getElementById('newCategory').value.trim()||d.category||'સામાન્ય';d.minutes=Number(document.getElementById('newMinutes').value)||d.minutes||30;tests.push(d);renderTests();toast('ટેસ્ટ આ બ્રાઉઝરમાં ઉમેરાઈ. લાઇવ સાઇટ પર સર્વર સેટઅપ જરૂરી છે.');}catch(e){toast('JSON ભૂલ: '+e.message)}};r.readAsText(f)}
+function downloadTemplate(){let d={title:'ગુજરાત GK ટેસ્ટ',category:'સામાન્ય જ્ઞાન',minutes:20,questions:[{question:'ગુજરાતની રાજધાની કઈ છે?',options:['અમદાવાદ','ગાંધીનગર','સુરત','રાજકોટ'],answer:1,explanation:'ગાંધીનગર ગુજરાતની રાજધાની છે.'}]};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download='gemini-test-template.json';a.click();URL.revokeObjectURL(a.href)}
+function addAdmin(){let n=document.getElementById('adminName').value.trim(),e=document.getElementById('adminEmail').value.trim();if(!n||!e){toast('નામ અને ઇમેઇલ લખો.');return}let li=document.createElement('li');li.textContent=n+' ('+e+') — ડેમો';document.getElementById('adminList').appendChild(li);document.getElementById('adminName').value='';document.getElementById('adminEmail').value='';toast('ડેમો યાદીમાં ઉમેર્યું. વાસ્તવિક આમંત્રણ માટે સુરક્ષિત સર્વર જરૂરી છે.')}
+function copyPrompt(){let e=document.getElementById('promptText');e.select();document.execCommand('copy');toast('Gemini સૂચના Copy થઈ.')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderTests();show('home');
+</script></body></html>
